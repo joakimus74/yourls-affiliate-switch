@@ -43,6 +43,27 @@ function aff_themes(): array
 }
 
 /**
+ * Public pages use the site theme from Front Page & Themes when this
+ * install is still on the neutral affiliate theme.
+ *
+ * @return array<string, string>
+ */
+function aff_public_theme(): array
+{
+    $settings = aff_settings();
+    $themes = aff_themes();
+    $chosen = $themes[$settings['theme']] ?? $themes['neutral'];
+    if ($settings['theme'] === 'neutral' && function_exists('fpt_affiliate_palette')) {
+        $bridge = fpt_affiliate_palette();
+        if (is_array($bridge) && aff_theme_contrast_ok($bridge)) {
+            return $bridge;
+        }
+    }
+
+    return $chosen;
+}
+
+/**
  * @param array<string, mixed> $theme
  * @return array<string, string>|null
  */

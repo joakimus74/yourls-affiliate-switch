@@ -109,7 +109,7 @@ function aff_disclosure_model(): array
     return [
         'lang' => $lang,
         'texts' => $settings['texts'][$lang],
-        'theme' => aff_themes()[$settings['theme']],
+        'theme' => aff_public_theme(),
         'lang_url' => aff_public_url('disclosure', $lang === 'sv' ? 'en' : 'sv'),
     ];
 }
@@ -131,7 +131,7 @@ function aff_visitor_model(string $keyword, string $host, bool $preview): array
     if ($market === '' || !isset($choices[$market])) {
         $market = (string) array_key_first($choices);
     }
-    $theme = aff_themes()[$settings['theme']];
+    $theme = aff_public_theme();
     $logo = aff_sanitize_svg((string) $settings['logo']);
     if ($logo === '' && isset($theme['logo'])) {
         $logo = aff_sanitize_svg((string) $theme['logo']);
