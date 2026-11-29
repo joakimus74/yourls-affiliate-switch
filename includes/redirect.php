@@ -20,6 +20,11 @@ function aff_maybe_public_page(): void
 
 function aff_pre_redirect(mixed $location, mixed $code = 301): void
 {
+    // YOURLS actions pass every argument in one array. A filter passes them separately.
+    if (is_array($location)) {
+        $code = $location[1] ?? $code;
+        $location = $location[0] ?? '';
+    }
     $keyword = aff_current_keyword();
     if (!is_string($location) || !aff_link_enabled($keyword)) {
         return;
@@ -190,7 +195,9 @@ function aff_send_html(string $html): void
         header('X-Content-Type-Options: nosniff');
         header('Referrer-Policy: no-referrer');
         header('Cache-Control: no-store');
-        header('Content-Security-Policy: default-src \'none\'; style-src \'unsafe-inline\'; img-src data:; script-src \'unsafe-inline\'; base-uri \'none\'; form-action \'self\'');
+        header('X-Frame-Options: DENY');
+        header('X-Content-Type-Options: nosniff');
+        header('Content-Security-Policy: default-src \'none\'; style-src \'unsafe-inline\'; img-src data:; script-src \'unsafe-inline\'; base-uri \'none\'; form-action \'self\'; frame-ancestors \'none\'');
     }
     echo $html;
     exit;

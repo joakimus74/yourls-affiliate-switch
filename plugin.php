@@ -42,5 +42,5 @@ foreach ([
 yourls_add_filter('ai_connector_actions', 'aff_filter_actions');
 yourls_add_action('plugins_loaded', 'aff_maybe_public_page');
 yourls_add_action('plugins_loaded', 'aff_register_admin_page');
-yourls_add_action('pre_redirect', 'aff_pre_redirect', 10, 2);
+yourls_add_action('pre_redirect', 'aff_pre_redirect', 10);
 yourls_add_filter('redirect_location', 'aff_filter_location', 10, 2);
