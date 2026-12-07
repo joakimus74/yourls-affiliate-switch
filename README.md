@@ -1,6 +1,6 @@
 # Affiliate Switch for YOURLS
 
-An opt-in companion to [AI Connector](../ai-connector). A short link stays a normal redirect until you turn affiliate tagging on for that keyword. When it is on, the plugin adds your tag for the matching store, removes other affiliate tags and common tracking parameters, and can show an advertising disclosure before the visitor continues.
+An opt-in companion to [AI Connector](https://github.com/joakimus74/yourls-ai-connector). A short link stays a normal redirect until you turn affiliate tagging on for that keyword. When it is on, the plugin adds your tag for the matching store, removes other affiliate tags and common tracking parameters, and can show an advertising disclosure before the visitor continues.
 
 The public theme is neutral. Another plugin may add a theme with the `aff_themes` filter. This package does not include a personal or city brand.
 
@@ -8,7 +8,7 @@ License: MIT.
 
 ## Install
 
-Copy `plugin/affiliate-switch` to `user/plugins/affiliate-switch` and activate **Affiliate Switch**. Open **Affiliate links** in the admin menu.
+Clone this repository into `user/plugins/yourls-affiliate-switch` and activate **Affiliate Switch**. Open **Affiliate links** in the admin menu.
 
 No request is made to a store or an affiliate network when a link is built or when the disclosure page is shown.
 
@@ -48,7 +48,32 @@ The plugin does not call a third party, does not embed a third-party script, and
 
 You have to follow the programme you join. For Amazon Associates that includes a clear disclosure that you may earn from qualifying purchases, and the programme’s own rules about links. Swedish marketing rules (marknadsföringslagen, and guidance from Konsumentverket) expect commercial content to be identifiable as such; the default Swedish screen starts with **Reklam**. Required sentences change. Edit the texts to match the wording you are required to use. This plugin does not register you, does not check that your tag is valid, and is not legal advice.
 
-Requires YOURLS 1.10.5 or newer and PHP 8.1 or newer. To upgrade, replace this folder. Settings stay in the database. Deactivating does not delete them. See [Upgrade and uninstall](../../README.md#upgrade-and-uninstall).
+Requires YOURLS 1.10.5 or newer and PHP 8.1 or newer. To upgrade, replace this folder. Settings stay in the database. Deactivating does not delete them. 
+
+
+## Upgrade and uninstall
+
+Replace this directory, or pull the latest commit, to upgrade. When this plugin needs a library, `vendor/` is already included. Settings stay in the YOURLS database. Deactivating or deleting the plugin does not delete those settings. If password sign-in was turned off, put `define('YOURLS_PASSKEY_PASSWORD_LOGIN', true);` in `user/config.php` before removing [Passkeys](https://github.com/joakimus74/yourls-passkeys), or deactivate that plugin and the password form returns.
+
+## Security
+
+The plugin does not call a store or an affiliate network. Rewritten targets stay `http` or `https`. The disclosure page is served through `yourls-loader.php` so a front page in redirect mode cannot send it away. The only cookie is `aff_seen`, and only in first-visit mode: first-party, `HttpOnly`, `SameSite=Lax`, 180 days.
+
+Report a vulnerability privately to the maintainer of the install. Do not open a public issue that includes a working exploit, a live token, or a recovery code. See [SECURITY.md](SECURITY.md).
+
+## Accessibility
+
+Pages this plugin renders aim at WCAG 2.2 AAA for contrast, target size, and keyboard use, and at least AA elsewhere. Text, buttons, and links it colours are at least 7:1. Focus is a 3px outline. Action controls are at least 44px on the short side. Errors are exposed as alerts. This is not a certificate for unmodified YOURLS admin screens.
+
+## Other plugins
+
+- [AI Connector](https://github.com/joakimus74/yourls-ai-connector)
+- [QR Styles](https://github.com/joakimus74/yourls-qr-styles)
+- [Front Page & Themes](https://github.com/joakimus74/yourls-front-themes)
+- [Passkeys](https://github.com/joakimus74/yourls-passkeys)
+- [External sign-in](https://github.com/joakimus74/yourls-oidc-login)
+- [Link check](https://github.com/joakimus74/yourls-link-checker)
+- [Hide Version](https://github.com/joakimus74/yourls-hide-version)
 
 ## Svenska
 
