@@ -32,7 +32,7 @@ Three modes:
 
 Automatic continuation is off. You can set 5 to 30 seconds. The timer is a normal script, not a meta refresh, and the page has a Pause button. The timer does not start when the visitor prefers reduced motion. With JavaScript off, the visitor uses the button.
 
-The public page is `/?aff_page=disclosure`. A preview of the screen is `/?aff_page=preview`. Add `lang=sv` or `lang=en`. The texts are editable in both languages. The default Swedish heading is **Reklam**.
+The public page is `YOURLS_SITE/yourls-loader.php?aff_page=disclosure`. A preview of the screen is `YOURLS_SITE/yourls-loader.php?aff_page=preview`. Add `lang=sv` or `lang=en`. The loader address is required when the site root redirects. The texts are editable in both languages. The default Swedish heading is **Reklam**.
 
 The neutral theme uses black text on white and white text on a dark blue button. Both pairs are above 7:1. A theme that falls below 7:1 is not offered. You can paste an SVG logo. Scripts in that file are removed.
 
@@ -48,6 +48,8 @@ The plugin does not call a third party, does not embed a third-party script, and
 
 You have to follow the programme you join. For Amazon Associates that includes a clear disclosure that you may earn from qualifying purchases, and the programme’s own rules about links. Swedish marketing rules (marknadsföringslagen, and guidance from Konsumentverket) expect commercial content to be identifiable as such; the default Swedish screen starts with **Reklam**. Required sentences change. Edit the texts to match the wording you are required to use. This plugin does not register you, does not check that your tag is valid, and is not legal advice.
 
+Requires YOURLS 1.10.5 or newer and PHP 8.1 or newer. To upgrade, replace this folder. Settings stay in the database. Deactivating does not delete them. See [Upgrade and uninstall](../../README.md#upgrade-and-uninstall).
+
 ## Svenska
 
 Affiliate Switch är ett YOURLS-tillägg. En kort länk är en vanlig omdirigering tills du slår på annonstagg för just det nyckelordet. Då läggs din tagg till för rätt butik, andras taggar och vanlig spårning tas bort, och besökaren kan få en reklamsida innan butiken öppnas.
@@ -58,6 +60,6 @@ Språkbyte är av som standard. När det är på kan en Amazon-produkt flyttas t
 
 **Aldrig** är standard: besökaren går direkt vidare och informationssidan finns kvar. **Varje besök** visar sidan varje gång, utan kaka. **Första besöket** sätter en förstapartskaka, `aff_seen`, i 180 dagar, och bara då. Automatisk vidaregång är av. Sätts den till 5–30 sekunder går den att pausa, och den startar inte om besökaren vill ha mindre rörelse.
 
-Informationssidan är `/?aff_page=disclosure`. Förhandsvisning är `/?aff_page=preview`. Lägg till `lang=sv` eller `lang=en`. Standardrubriken på svenska är **Reklam**. Texterna kan ändras. Temat Neutral har textkontrast över 7:1.
+Informationssidan är `YOURLS_SITE/yourls-loader.php?aff_page=disclosure`. Förhandsvisning är `YOURLS_SITE/yourls-loader.php?aff_page=preview`. Lägg till `lang=sv` eller `lang=en`. Adressen går via `yourls-loader.php` så att en startsida i omdirigeringsläge inte skickar bort den. Standardrubriken på svenska är **Reklam**. Texterna kan ändras. Temat Neutral har textkontrast över 7:1.
 
 Tillägget anropar ingen butik och ingen annonsör. Det är inte juridisk rådgivning. Du ansvarar för affiliateprogrammets villkor och för att märka kommersiellt innehåll enligt marknadsföringslagen och Konsumentverkets vägledning. Redigera texterna så att de följer den formulering du måste använda.

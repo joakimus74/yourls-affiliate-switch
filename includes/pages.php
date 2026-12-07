@@ -74,7 +74,7 @@ function aff_render_disclosure(array $model): string
     $theme = is_array($model['theme'] ?? null) ? $model['theme'] : aff_themes()['neutral'];
     $h = static fn (string $value): string => htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     $otherLang = $lang === 'sv' ? 'en' : 'sv';
-    $switch = (string) ($model['lang_url'] ?? '?aff_page=disclosure&lang=' . $otherLang);
+    $switch = (string) ($model['lang_url'] ?? 'yourls-loader.php?aff_page=disclosure&lang=' . $otherLang);
     $body = '';
     foreach (preg_split("/\n{2,}/", (string) ($texts['disclosure_body'] ?? '')) ?: [] as $paragraph) {
         if (trim($paragraph) !== '') {

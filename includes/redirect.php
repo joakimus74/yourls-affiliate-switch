@@ -172,7 +172,7 @@ function aff_public_url(string $page, string $lang): string
 {
     $site = defined('YOURLS_SITE') ? rtrim((string) YOURLS_SITE, '/') : '';
 
-    return $site . '/?aff_page=' . rawurlencode($page) . '&lang=' . rawurlencode($lang);
+    return ($site === '' ? '' : $site) . '/yourls-loader.php?aff_page=' . rawurlencode($page) . '&lang=' . rawurlencode($lang);
 }
 
 function aff_short_url(string $keyword): string
