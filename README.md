@@ -90,3 +90,9 @@ Språkbyte är av som standard. När det är på kan en Amazon-produkt flyttas t
 Informationssidan är `YOURLS_SITE/yourls-loader.php?aff_page=disclosure`. Förhandsvisning är `YOURLS_SITE/yourls-loader.php?aff_page=preview`. Lägg till `lang=sv` eller `lang=en`. Adressen går via `yourls-loader.php` så att en startsida i omdirigeringsläge inte skickar bort den. Standardrubriken på svenska är **Reklam**. Texterna kan ändras. Temat Neutral har textkontrast över 7:1.
 
 Tillägget anropar ingen butik och ingen annonsör. Det är inte juridisk rådgivning. Du ansvarar för affiliateprogrammets villkor och för att märka kommersiellt innehåll enligt marknadsföringslagen och Konsumentverkets vägledning. Redigera texterna så att de följer den formulering du måste använda.
+
+## How AI was used
+
+This plugin was built with heavy AI assistance, using Cursor cloud agents between November and December 2026. The exact model version for each change was not recorded. I (Joakim Uppsäll-Sjögren) decided what it should do, wrote the requirements, including the accessibility goals, and tested it on my own live YOURLS install. Most of the code, tests and documentation were written by the AI agents, which is why the commits are by `Cursor Agent`. Every change was checked against the automated tests before it was published.
+
+If you find a bug or a security issue, please open an issue.
