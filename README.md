@@ -1,5 +1,7 @@
 # Affiliate Switch for YOURLS
 
+[![Listed in Awesome YOURLS!](https://img.shields.io/badge/Awesome-YOURLS-C5A3BE)](https://github.com/YOURLS/awesome-yourls/)
+
 An opt-in companion to [AI Connector](https://github.com/joakimus74/yourls-ai-connector). A short link stays a normal redirect until you turn affiliate tagging on for that keyword. When it is on, the plugin adds your tag for the matching store, removes other affiliate tags and common tracking parameters, and can show an advertising disclosure before the visitor continues.
 
 The public theme is neutral. Another plugin may add a theme with the `aff_themes` filter. This package does not include a personal or city brand.
